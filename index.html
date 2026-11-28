@@ -1676,4 +1676,35 @@ setInterval(sync,350);sync();
 <script id="pb-boot-reveal">(()=>{const reveal=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('pb-initializing')));if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});else reveal();setTimeout(()=>document.documentElement.classList.remove('pb-initializing'),2500)})();</script>
 <link rel="stylesheet" href="./settings-functional.css?v=20261128">
 <script id="pb-settings-functional-20261128" src="./settings-functional.js?v=20261128" defer></script>
+
+<!-- pb-demo-onboarding-temporario-20261128: REMOVER APOS GRAVACAO -->
+<script id="pb-demo-onboarding-temporario-20261128">
+(() => {
+  function iniciarDemonstracao() {
+    const flow=document.getElementById('pbFlow');
+    const login=document.getElementById('pbLoginStep');
+    const pet=document.getElementById('pbPetStep');
+    if(!flow || !login || !pet) return;
+    // Não apaga contas, senhas, histórico ou configurações já salvas.
+    flow.hidden=false;
+    login.classList.add('active');
+    pet.classList.remove('active');
+    const counter=document.getElementById('pbStepCount');
+    if(counter) counter.textContent='01 / 02';
+    document.getElementById('pbProg2')?.classList.remove('on');
+    document.getElementById('pbAuthForm')?.reset();
+    const error=document.getElementById('pbAuthMessage');
+    if(error) error.textContent='';
+    const create=document.getElementById('pbCreate');
+    const enter=document.getElementById('pbEnter');
+    // Abrir diretamente em Criar conta, aproveitando o fluxo existente.
+    if(create && enter && enter.textContent.trim()==='Entrar') create.click();
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',iniciarDemonstracao,{once:true});
+  }else{
+    iniciarDemonstracao();
+  }
+})();
+</script>
 </body></html>
