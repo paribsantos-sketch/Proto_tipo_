@@ -1,0 +1,32 @@
+name: Corrigir final do cadastro e simulado
+on:
+  push:
+    paths: ['.github/workflows/demo-finalizar-na-home.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  corrigir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Corrigir transicao ao inicio
+        shell: python
+        run: |
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          old="done.addEventListener('click',()=>{interview.hidden=true;pbSafeStorage.removeItem('pb_draft_'+buddyProfile()?.email);pbSafeStorage.setItem('pombuddy_survey_done','true');pbSafeStorage.setItem('pombuddy_intro_done','true');window.pbApplyAnswers?.(answers);if(typeof show==='function')show('home')});"
+          new="done.addEventListener('click',()=>{interview.hidden=true;flow.hidden=true;login.classList.remove('active');petStep.classList.remove('active');document.getElementById('buddyTour')?.classList.remove('show');pbSafeStorage.removeItem('pb_draft_'+buddyProfile()?.email);pbSafeStorage.setItem('pombuddy_survey_done','true');pbSafeStorage.setItem('pombuddy_intro_done','true');window.pbApplyAnswers?.(answers);if(typeof show==='function')show('home');document.getElementById('pbInterview').hidden=true;document.getElementById('pbFlow').hidden=true;});"
+          if old not in s:
+              if new in s: print('Ja corrigido');raise SystemExit(0)
+              raise RuntimeError('Nao encontrei o evento de conclusao original; nao alterar')
+          s=s.replace(old,new,1)
+          p.write_text(s,encoding='utf-8')
+          print('Transicao de finalizacao corrigida')
+      - name: Publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || (git commit -m "fix: ao finalizar simulado fechar onboarding e abrir inicio" && git push)
