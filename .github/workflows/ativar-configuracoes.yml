@@ -1,0 +1,36 @@
+name: Ativar configuracoes do PomBuddy
+on:
+  push:
+    paths:
+      - '.github/workflows/ativar-configuracoes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Integrar configuracoes ao HTML principal
+        shell: python
+        run: |
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          marker='pb-settings-functional-20261128'
+          if marker in s:
+              print('Ja instalado')
+              raise SystemExit(0)
+          import re
+          m=re.search(r'</body\s*>',s,re.I)
+          if not m: raise RuntimeError('body ausente')
+          insert='\n<link rel="stylesheet" href="./settings-functional.css?v=20261128">\n<script id="'+marker+'" src="./settings-functional.js?v=20261128" defer></script>\n'
+          s=s[:m.start()]+insert+s[m.start():]
+          p.write_text(s,encoding='utf-8')
+          print('Configuracoes integradas')
+      - name: Publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || (git commit -m "feat: integrar configuracoes funcionais sem Pomodoro" && git push)
