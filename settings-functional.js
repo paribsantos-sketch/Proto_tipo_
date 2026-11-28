@@ -31,18 +31,35 @@ if(!pbAudioState.installed){pbAudioState.installed=true;const origPlay=HTMLMedia
 if(soundCheck)soundCheck.checked=prefs.sounds!==false;
 let audioCtx;
 function tone(freq=880,duration=.2){if(soundCheck&&!soundCheck.checked)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audioCtx=audioCtx||new A();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(Math.max(.001,(Number(volume?.value??80))/100*.12),audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.01)}
-const rain=window.__pbRainPlayer||(window.__pbRainPlayer=new Audio('./'+encodeURIComponent("25 minutos som de chuva para dormir⧸barulho de chuva para relaxar 🌴🪴🍀🌳🌵🌿💤💤 [717InB8_LKI].opus")));
-rain.loop=true;rain.preload='metadata';rain.playbackRate=1;
-rain.addEventListener('error',()=>{if(ambient?.value==='Chuva leve')inform('O arquivo de chuva ainda não foi publicado no servidor')});
+const rainFile="25 minutos som de chuva para dormir⧸barulho de chuva para relaxar 🌴🪴🍀🌳🌵🌿💤💤 [717InB8_LKI].opus";
+const rain=window.__pbRainPlayer||(window.__pbRainPlayer=new Audio());
+rain.loop=true;rain.preload='auto';rain.playbackRate=1;
+const rainCandidates=[
+ new URL(encodeURIComponent(rainFile),document.baseURI).href,
+ 'https://raw.githubusercontent.com/paribsantos-sketch/Proto_tipo_/main/'+encodeURIComponent(rainFile),
+ 'https://paribsantos-sketch.github.io/Proto_tipo_/'+encodeURIComponent(rainFile)
+];
+let rainSourceIndex=0;
+function setRainSource(i){rainSourceIndex=i;rain.src=rainCandidates[i];rain.load()}
+if(!rain.src||!rain.src.includes(encodeURIComponent(rainFile)))setRainSource(0);
+rain.addEventListener('error',()=>{console.warn('PomBuddy: fonte de chuva indisponível:',rain.currentSrc,'mediaError:',rain.error?.code)});
 const rainButton=sound.querySelectorAll('.cfg-preview')[0];
 function updateRainButton(){if(rainButton){rainButton.textContent=rain.paused?'▶':'❚❚';rainButton.setAttribute('aria-label',rain.paused?'Reproduzir chuva':'Pausar chuva');rainButton.title=rain.paused?'Reproduzir chuva':'Pausar chuva'}}
 rain.addEventListener('play',updateRainButton);rain.addEventListener('pause',updateRainButton);rain.addEventListener('ended',updateRainButton);updateRainButton();
-function previewAmbient(){
+async function previewAmbient(){
  if(ambient?.value==='Silêncio'){rain.pause();updateRainButton();return}
  if(ambient?.value!=='Chuva leve'){rain.pause();updateRainButton();inform('Esse som ainda não está disponível');return}
  if(!rain.paused){rain.pause();updateRainButton();return}
  rain.volume=Math.max(0,Math.min(1,Number(volume?.value??80)/100));
- rain.play().then(updateRainButton).catch(()=>inform('Não foi possível reproduzir o arquivo de chuva'));
+ for(let i=rainSourceIndex;i<rainCandidates.length;i++){
+  try{
+   if(i!==rainSourceIndex)setRainSource(i);
+   await rain.play();
+   updateRainButton();return;
+  }catch(err){console.warn('PomBuddy: falha ao iniciar chuva',rainCandidates[i],err)}
+ }
+ updateRainButton();
+ inform('Não foi possível carregar o áudio de chuva. Verifique se o arquivo está publicado no GitHub Pages.');
 }
 sound.querySelectorAll('.cfg-preview').forEach((b,i)=>b.onclick=()=>i===0?previewAmbient():finish?.value!=='Silêncio'&&tone(finish?.value==='Beep'?620:1100));
 sound.querySelectorAll('[data-pref],input[type=checkbox]').forEach(e=>e.addEventListener('change',()=>{prefs[e.dataset.pref||'sounds']=e.type==='checkbox'?e.checked:e.value;save();syncVolume()}));
