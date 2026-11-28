@@ -36,8 +36,9 @@ const rain=window.__pbRainPlayer||(window.__pbRainPlayer=new Audio());
 rain.loop=true;rain.preload='auto';rain.playbackRate=1;
 const rainCandidates=[
  new URL(encodeURIComponent(rainFile),document.baseURI).href,
- 'https://raw.githubusercontent.com/paribsantos-sketch/Proto_tipo_/main/'+encodeURIComponent(rainFile),
- 'https://paribsantos-sketch.github.io/Proto_tipo_/'+encodeURIComponent(rainFile)
+ 'https://paribsantos-sketch.github.io/Proto_tipo_/'+encodeURIComponent(rainFile),
+ 'https://media.githubusercontent.com/media/paribsantos-sketch/Proto_tipo_/refs/heads/main/'+encodeURIComponent(rainFile),
+ 'https://raw.githubusercontent.com/paribsantos-sketch/Proto_tipo_/main/'+encodeURIComponent(rainFile)
 ];
 let rainSourceIndex=0;
 function setRainSource(i){rainSourceIndex=i;rain.src=rainCandidates[i];rain.load()}
@@ -51,15 +52,15 @@ async function previewAmbient(){
  if(ambient?.value!=='Chuva leve'){rain.pause();updateRainButton();inform('Esse som ainda não está disponível');return}
  if(!rain.paused){rain.pause();updateRainButton();return}
  rain.volume=Math.max(0,Math.min(1,Number(volume?.value??80)/100));
- for(let i=rainSourceIndex;i<rainCandidates.length;i++){
+ for(let i=0;i<rainCandidates.length;i++){
   try{
-   if(i!==rainSourceIndex)setRainSource(i);
+   if(i!==rainSourceIndex||!rain.src)setRainSource(i);
    await rain.play();
    updateRainButton();return;
   }catch(err){console.warn('PomBuddy: falha ao iniciar chuva',rainCandidates[i],err)}
  }
  updateRainButton();
- inform('Não foi possível carregar o áudio de chuva. Verifique se o arquivo está publicado no GitHub Pages.');
+ inform('Áudio indisponível neste navegador. Se persistir, precisamos verificar a URL publicada ou converter o arquivo para MP3.');
 }
 sound.querySelectorAll('.cfg-preview').forEach((b,i)=>b.onclick=()=>i===0?previewAmbient():finish?.value!=='Silêncio'&&tone(finish?.value==='Beep'?620:1100));
 sound.querySelectorAll('[data-pref],input[type=checkbox]').forEach(e=>e.addEventListener('change',()=>{prefs[e.dataset.pref||'sounds']=e.type==='checkbox'?e.checked:e.value;save();syncVolume()}));
