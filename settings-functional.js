@@ -31,7 +31,7 @@ if(!pbAudioState.installed){pbAudioState.installed=true;const origPlay=HTMLMedia
 if(soundCheck)soundCheck.checked=prefs.sounds!==false;
 let audioCtx;
 function tone(freq=880,duration=.2){if(soundCheck&&!soundCheck.checked)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audioCtx=audioCtx||new A();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(Math.max(.001,(Number(volume?.value??80))/100*.12),audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.01)}
-const rain=window.__pbRainPlayer||(window.__pbRainPlayer=new Audio('./assets/chuva-trovoes.opus'));
+const rain=window.__pbRainPlayer||(window.__pbRainPlayer=new Audio('./'+encodeURIComponent("25 minutos som de chuva para dormir⧸barulho de chuva para relaxar 🌴🪴🍀🌳🌵🌿💤💤 [717InB8_LKI].opus")));
 rain.loop=true;rain.preload='metadata';rain.playbackRate=1;
 rain.addEventListener('error',()=>{if(ambient?.value==='Chuva leve')inform('O arquivo de chuva ainda não foi publicado no servidor')});
 const rainButton=sound.querySelectorAll('.cfg-preview')[0];
