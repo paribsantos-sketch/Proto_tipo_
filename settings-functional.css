@@ -132,3 +132,42 @@ border-radius:14px;border-color:#785137;color:#ffe8ce;
 body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card){
 border-radius:20px;border:1px solid #67452c;
 }
+
+
+/* FIX: ilustrações originais visíveis no tema escuro, sem blend, máscara ou opacidade herdada. */
+body[data-pb-theme="dark"] :is(img,svg,canvas,video,picture,picture img),
+body[data-pb-theme="dark"] #settings :is(img,svg,canvas,video,picture,picture img){
+ opacity:1!important;filter:none!important;mix-blend-mode:normal!important;
+}
+body[data-pb-theme="dark"] #settings :is(.pb-settings-hero,.pb-settings-mascot,.settings-hero,.settings-mascot,.pb-setting-illustration){
+ opacity:1!important;filter:none!important;mix-blend-mode:normal!important;
+}
+/* A arte transparente precisa de superfície clara própria, sem escurecer o desenho. */
+body[data-pb-theme="dark"] #settings :is(.pb-settings-hero,.pb-settings-mascot,.settings-hero,.settings-mascot) img{
+ background:radial-gradient(ellipse at 50% 70%,#765036 0%,#4a3021 54%,transparent 75%);
+ border-radius:24px;
+}
+body[data-pb-theme="dark"] #settings .pb-setting,
+body[data-pb-theme="dark"] #settings .pb-setting summary{
+ color:#f8e8d5!important;
+}
+body[data-pb-theme="dark"] #settings :is(.pb-setting summary,.pb-setting summary *, .cfg-row,.cfg-row *, .pb-setting-body,.pb-setting-body *):not(img):not(svg):not(path){
+ text-shadow:none;
+}
+body[data-pb-theme="dark"] #settings .pb-setting summary :is(svg,i),
+body[data-pb-theme="dark"] #settings .cfg-row :is(svg,i){color:#f0a044!important;stroke:#f0a044!important}
+/* Botões e painéis em todas as telas seguem a linguagem da página Configurações. */
+body[data-pb-theme="dark"] :is(button,.btn,[role="button"]):not(.cfg-themes button):not(.pb-theme-check){
+ border-radius:14px;
+}
+body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.modal-content){
+ border:1px solid #67452c!important;
+ border-radius:20px!important;
+}
+body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.modal-content) :is(button,.btn,[role="button"]):not(.cfg-themes button){
+ color:#f8e8d5;
+ border-color:#7a5235;
+}
+body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.modal-content) :is(button,.btn,[role="button"]):hover{
+ border-color:#f0a044;
+}
