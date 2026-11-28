@@ -1,6 +1,52 @@
 /* PomBuddy — configurações funcionais, sem painel Pomodoro. */
 (()=>{'use strict';
 const ID='pb-settings-functional-20261128';
+
+/* Ajustes pontuais de Foco e Agenda; independentes da tela Configurações. */
+function adjustAgendaTabs(){
+ const agenda=document.querySelector('#agenda');if(!agenda)return;
+ const buttons=[...agenda.querySelectorAll('button')];
+ for(const b of buttons){
+  if(!/^(planejamento por ia|planejamento com ia)$/i.test(b.textContent.trim()))continue;
+  const wasActive=b.classList.contains('active')||b.getAttribute('aria-selected')==='true';
+  const planning=buttons.find(x=>x.textContent.trim()==='Planejamento');
+  if(wasActive&&planning)planning.click();
+  b.remove();
+ }
+}
+function keepFocusLayout(){
+ for(const room of document.querySelectorAll('#pomodoro .pb-room,#games .pb-room')){
+  if(room.dataset.pbStableFocus==='1')continue;
+  const panel=room.querySelector('.pb-room-panel');if(!panel)continue;
+  room.dataset.pbStableFocus='1';
+  const parts=[room,room.querySelector('.pb-ring'),room.querySelector('.pb-room-art')].filter(Boolean);
+  let saved=[];
+  const freeze=()=>{
+   if(saved.length)return;
+   saved=parts.map(el=>({el,width:el.style.getPropertyValue('width'),widthPriority:el.style.getPropertyPriority('width'),height:el.style.getPropertyValue('height'),heightPriority:el.style.getPropertyPriority('height'),minHeight:el.style.getPropertyValue('min-height'),minPriority:el.style.getPropertyPriority('min-height'),rect:el.getBoundingClientRect()}));
+   for(const x of saved){
+    if(x.el===room){x.el.style.setProperty('height',x.rect.height+'px','important');x.el.style.setProperty('min-height',x.rect.height+'px','important')}
+    else {x.el.style.setProperty('width',x.rect.width+'px','important');x.el.style.setProperty('height',x.rect.height+'px','important')}
+   }
+  };
+  const unfreeze=()=>{
+   for(const x of saved){
+    if(x.width)x.el.style.setProperty('width',x.width,x.widthPriority);else x.el.style.removeProperty('width');
+    if(x.height)x.el.style.setProperty('height',x.height,x.heightPriority);else x.el.style.removeProperty('height');
+    if(x.minHeight)x.el.style.setProperty('min-height',x.minHeight,x.minPriority);else x.el.style.removeProperty('min-height');
+   }
+   saved=[];
+  };
+  room.addEventListener('click',e=>{
+   if(!panel.hidden)return;
+   if(e.target.closest('.v8-gear,.pb-room-gear,.pb-ring'))freeze();
+  },true);
+  new MutationObserver(()=>{if(panel.hidden)unfreeze();else if(!saved.length)freeze()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+ }
+}
+setInterval(()=>{adjustAgendaTabs();keepFocusLayout()},1000);
+document.addEventListener('DOMContentLoaded',()=>{adjustAgendaTabs();keepFocusLayout()});
+
 function init(){
 const root=document.querySelector('#settings .pb-settings-grid');if(!root||root.dataset.functional)return;
 root.dataset.functional='1';
