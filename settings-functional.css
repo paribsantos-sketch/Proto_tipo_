@@ -128,28 +128,3 @@ body[data-pb-theme="dark"] #friends .fr-card>header{background:#4c2d1d!important
 body[data-pb-theme="dark"] #friends .fr-person{background:#402a1d!important;border-color:#80583d!important}
 body[data-pb-theme="dark"] #friends .fr-person small{color:#dcc3aa!important}
 body[data-pb-theme="dark"] #friends .fr-person button,body[data-pb-theme="dark"] #friends .fr-bottom button{background:#5b3822!important;color:#ffe6c7!important;border-color:#aa7449!important}
-
-
-/* Foco: painel em sobreposição, sem participar do flex do relógio/mascote. */
-#pomodoro .pb-room:has(.pb-room-panel:not([hidden])){min-height:1450px!important;overflow:visible!important;justify-content:flex-start!important}
-#pomodoro .pb-room .pb-room-panel:not([hidden]){
- position:absolute!important;top:315px!important;left:clamp(8px,3%,26px)!important;
- width:calc(100% - clamp(16px,6%,52px))!important;
- z-index:30!important;margin:0!important;box-sizing:border-box!important;
- box-shadow:0 14px 34px #3b1c1455!important;
-}
-#pomodoro .pb-room:has(.pb-room-panel:not([hidden])) .pb-ring{
- width:min(250px,65vw)!important;height:auto!important;aspect-ratio:1!important;
- flex-shrink:0!important;transform:none!important;
-}
-#pomodoro .pb-room:has(.pb-room-panel:not([hidden])) .pb-room-actions{flex-shrink:0!important;transform:none!important}
-#pomodoro .pb-room:has(.pb-room-panel:not([hidden])) .pb-room-art{
- position:absolute!important;top:260px!important;left:50%!important;
- transform:translateX(-50%)!important;margin:0!important;
- width:min(370px,75%)!important;height:clamp(150px,29vh,260px)!important;
-}
-@media(max-width:650px){
- #pomodoro .pb-room:has(.pb-room-panel:not([hidden])){min-height:1500px!important}
- #pomodoro .pb-room .pb-room-panel:not([hidden]){top:315px!important}
- #pomodoro .pb-room:has(.pb-room-panel:not([hidden])) .pb-room-art{top:265px!important}
-}
