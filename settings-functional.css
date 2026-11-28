@@ -1,203 +1,47 @@
-/* Temas consistentes: paletas aplicadas sem filtros ou overlays escuros. */
-#settings .cfg-themes button{position:relative;border-radius:15px!important;outline:0!important;box-shadow:none!important;overflow:visible}
-#settings .cfg-themes button.pb-theme-selected{outline:2px solid var(--pb-theme-ring,#df8124)!important;outline-offset:2px!important}
-#settings .cfg-themes button .pb-theme-check{position:absolute;top:4px;right:5px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e7821d;color:white;font-size:20px;font-weight:800;box-shadow:0 1px 5px #6c391f55;pointer-events:none}
+/* PomBuddy — tema escuro consistente, sem regras genéricas que apagam texto.
+   Design de referência: fundo café, cartões chocolate, contorno cobre, destaque laranja. */
+#settings .cfg-themes button{position:relative;isolation:isolate}
+#settings .cfg-themes button.pb-theme-selected{outline:2px solid #ef922c!important;outline-offset:2px}
+#settings .cfg-themes button .pb-theme-check{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e98b22;color:#fff;font-weight:800;z-index:4}
 #settings .cfg-themes button:not(.pb-theme-selected) .pb-theme-check{display:none!important}
-#settings .cfg-themes button img{filter:none!important;opacity:1!important}
 #settings .cfg-pet,#settings .cfg-row:has(.cfg-pet){display:none!important}
-body[data-pb-theme] #settings{filter:none!important;opacity:1!important;isolation:isolate}
-body[data-pb-theme] #settings::before,body[data-pb-theme] #settings::after{filter:none!important;opacity:0!important;pointer-events:none!important}
-body[data-pb-theme] #settings .pb-setting,body[data-pb-theme] #settings .pb-setting-body{filter:none!important;opacity:1!important}
-body[data-pb-theme="dark"]{--pb-theme-ring:#c89d72;--page-accent:#c48d5a}
-body[data-pb-theme="dark"] #settings{background:#282422!important;color:#f8ead9!important}
-body[data-pb-theme="dark"] #settings .title{background:#302a27!important;color:#f8ead9!important}
-body[data-pb-theme="dark"] #settings .pb-setting{background:#39322d!important;border-color:#655449!important;color:#f8ead9!important}
-body[data-pb-theme="dark"] #settings .cfg-row{border-color:#645348!important;color:#f8ead9!important}
-body[data-pb-theme="dark"] #settings .pb-setting small{color:#cfbcaa!important}
-body[data-pb-theme="dark"] #settings select{background:#504238!important;color:#fff3e5!important;border-color:#8d7661!important}
-body[data-pb-theme="green"]{--pb-theme-ring:#608e48;--page-accent:#679b50}
-body[data-pb-theme="green"] #settings{background:#edf4e9!important;color:#294a32!important}
-body[data-pb-theme="green"] #settings .pb-setting{background:#fafdf7!important;border-color:#c5dac0!important;color:#294a32!important}
-body[data-pb-theme="green"] #settings .cfg-row{border-color:#d8e5d3!important}
-body[data-pb-theme="green"] #settings .cfg-preview{background:#e1efd9!important;color:#386b37!important}
-body[data-pb-theme="purple"]{--pb-theme-ring:#8d68ba;--page-accent:#906bc3}
-body[data-pb-theme="purple"] #settings{background:#f3effb!important;color:#49355d!important}
-body[data-pb-theme="purple"] #settings .pb-setting{background:#fffaff!important;border-color:#dac9ed!important;color:#49355d!important}
-body[data-pb-theme="purple"] #settings .cfg-row{border-color:#e6dcef!important}
-body[data-pb-theme="purple"] #settings .cfg-preview{background:#e9dafa!important;color:#62438a!important}
 body.pb-compact-mode #settings .pb-setting{padding:10px!important;margin-block:6px!important}
-body.pb-compact-mode #settings .pb-setting-body{gap:6px!important}
-
-
-/* Correção visual dos quatro temas: não escurecer o conteúdo com filtros. */
-#settings, #settings *{filter:none!important}
-#settings .pb-setting{opacity:1!important}
-#settings .cfg-themes button{isolation:isolate}
-#settings .cfg-themes button.pb-theme-selected{outline:2px solid var(--pb-theme-ring,#df8124)!important;outline-offset:2px!important}
-#settings .cfg-themes button .pb-theme-check{z-index:5;top:3px;right:3px}
-#settings .cfg-themes button:not(.pb-theme-selected) .pb-theme-check{display:none!important}
-#settings .cfg-themes button:first-child:not(.pb-theme-selected)::after{content:"";position:absolute;z-index:3;top:3px;right:3px;width:30%;height:27%;border-radius:0 11px 0 18px;background:linear-gradient(145deg,#f8c17b,#f6a64b);pointer-events:none}
-/* Os fundos dos cartões acompanham o tema, sem mistura de fundo preto com cartão branco. */
-body[data-pb-theme="dark"] #settings,
-body[data-pb-theme="dark"] #settings .screen-content{background:#292321!important;color:#f5e7d8!important}
-body[data-pb-theme="dark"] #settings .pb-setting,
-body[data-pb-theme="dark"] #settings .card,
-body[data-pb-theme="dark"] #settings .pb-setting-body{background:#40352f!important;color:#f5e7d8!important;border-color:#766154!important}
-body[data-pb-theme="dark"] #settings .pb-setting summary,
-body[data-pb-theme="dark"] #settings .pb-setting summary b,
-body[data-pb-theme="dark"] #settings .pb-setting label,
-body[data-pb-theme="dark"] #settings .cfg-row,
-body[data-pb-theme="dark"] #settings .cfg-row span{color:#f5e7d8!important}
-body[data-pb-theme="dark"] #settings .cfg-preview,
-body[data-pb-theme="dark"] #settings button:not(.cfg-themes button),
-body[data-pb-theme="dark"] #settings select{background:#59473b!important;color:#fff1df!important;border-color:#8e745f!important}
-body[data-pb-theme="dark"] #settings .pb-setting small{color:#cdb8a6!important}
-body[data-pb-theme="green"] #settings{background:#edf5eb!important;color:#2e4938!important}
-body[data-pb-theme="green"] #settings .pb-setting,
-body[data-pb-theme="green"] #settings .card{background:#fafff8!important;color:#2e4938!important;border-color:#bcd6b8!important}
-body[data-pb-theme="green"] #settings .cfg-row{color:#2e4938!important}
-body[data-pb-theme="purple"] #settings{background:#f3eff9!important;color:#4e3a63!important}
-body[data-pb-theme="purple"] #settings .pb-setting,
-body[data-pb-theme="purple"] #settings .card{background:#fffbff!important;color:#4e3a63!important;border-color:#d7c6e8!important}
-body[data-pb-theme="purple"] #settings .cfg-row{color:#4e3a63!important}
-#settings .cfg-pet,#settings .cfg-row:has(.cfg-pet){display:none!important}
-
-
-/* Tema escuro de referência: base café profunda, painéis chocolate e detalhes âmbar.
-   Aplicação global (todas as telas), sem filtros de escurecimento. */
 body[data-pb-theme="dark"]{
---bg:#21140e;--surface:#302016;--peach:#392519;--orange:#f19a32;
---brown:#f8e8d5;--dark:#fff1df;--muted:#c7ad95;--line:#67452c;
---purple:#403047;--green:#46562b;--shadow:0 8px 22px #09050345;
-background:#21140e!important;color:#f8e8d5!important;
+ --bg:#1c110c;--surface:#302016;--peach:#39271b;--orange:#f49a30;
+ --brown:#f9e6d2;--dark:#fff0df;--muted:#c8ac95;--line:#745034;
+ --page-accent:#f49a30;--pb-theme-ring:#f49a30;
+ background:#1c110c!important;color:#f8e9d8!important;color-scheme:dark;
 }
-body[data-pb-theme="dark"] .app,
-body[data-pb-theme="dark"] .layout,
-body[data-pb-theme="dark"] main{background:#21140e!important;color:#f8e8d5}
-body[data-pb-theme="dark"] header,
-body[data-pb-theme="dark"] aside,
-body[data-pb-theme="dark"] .bottomnav{background:#26170f!important;color:#f8e8d5!important;border-color:#67452c!important}
-body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.modal-content,.pb-room-panel){
-background:#302016!important;color:#f8e8d5!important;border-color:#67452c!important;
+html:has(body[data-pb-theme="dark"]){background:#1c110c!important}
+body[data-pb-theme="dark"] :is(.layout,main,.screen,.screen.active,.screen-content,#home,#settings,#buddy,#agenda,#pomodoro,#studies,#work,#reading,#goals,#music,#analytics,#friends,#profile){background-color:#1c110c!important;color:#f8e9d8}
+body[data-pb-theme="dark"] :is(header,aside,.bottomnav,.pb-mnav,.pb-mobile-nav){background-color:#26170f!important;color:#f8e9d8!important;border-color:#745034!important}
+body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.modal-content,.quickbar-card,.quick-links a,.pb-shortcut-item>a,.pb-shortcut-item>.pb-game-tile){
+ background-color:#302016!important;border:1px solid #745034!important;border-radius:19px!important;color:#f8e9d8!important;
 }
-body[data-pb-theme="dark"] :is(input,textarea,select){background:#39271b!important;color:#fff0df!important;border-color:#785336!important}
-body[data-pb-theme="dark"] :is(.nav,.headerbtn,.bottomnav button){color:#f7dfc2!important}
-body[data-pb-theme="dark"] :is(.nav.active,.bottomnav .active){background:#a95616!important;color:#fff7ed!important}
-body[data-pb-theme="dark"] #settings{background:#21140e!important;color:#f8e8d5!important}
-body[data-pb-theme="dark"] #settings .pb-setting{background:#302016!important;border:1px solid #67452c!important;border-radius:20px!important}
-body[data-pb-theme="dark"] #settings .pb-setting-body{background:transparent!important;color:#f8e8d5!important}
-body[data-pb-theme="dark"] #settings .cfg-row,
-body[data-pb-theme="dark"] #settings .pb-setting summary,
-body[data-pb-theme="dark"] #settings label{color:#f8e8d5!important}
-body[data-pb-theme="dark"] #settings .cfg-preview{background:#75420e!important;color:#ffb052!important}
-body[data-pb-theme="dark"] #settings select{background:#2b1a12!important;color:#fff2e4!important;border-color:#735037!important}
-body[data-pb-theme="dark"] #settings .title{background:transparent!important;color:#f8e8d5!important}
-body[data-pb-theme="dark"] #settings .pb-setting small{color:#d2b8a0!important}
-/* Elementos ilustrados preservados, sem sobreposição ou filtro. */
-body[data-pb-theme="dark"] :is(img,canvas,video,.pb-room,.pb-room-art){filter:none!important;opacity:1!important}
-body[data-pb-theme="green"]{--bg:#eaf2e3;--surface:#fcfff9;--peach:#e1edda;--orange:#648d4d;--brown:#35533c;--dark:#243d2e;--muted:#65806b;--line:#bdd1b9;background:#eaf2e3;color:#243d2e}
-body[data-pb-theme="purple"]{--bg:#f0eaf7;--surface:#fffcff;--peach:#e9dff2;--orange:#9064bc;--brown:#63477e;--dark:#463257;--muted:#826d96;--line:#d5c3e5;background:#f0eaf7;color:#463257}
-body[data-pb-theme="green"] :is(.app,.layout,main){background:#eaf2e3}
-body[data-pb-theme="purple"] :is(.app,.layout,main){background:#f0eaf7}
-body[data-pb-theme="green"] :is(.card,.panel,.pb-setting){background:#fcfff9;border-color:#bdd1b9}
-body[data-pb-theme="purple"] :is(.card,.panel,.pb-setting){background:#fffcff;border-color:#d5c3e5}
-
-
-/* Dark theme legibility patch: never dim illustrations, headings, icons, or navigation. */
-body[data-pb-theme="dark"] #settings :is(img,svg,picture,figure,canvas),
-body[data-pb-theme="dark"] :is(img,svg,picture,figure,canvas){
-opacity:1!important;filter:none!important;mix-blend-mode:normal!important;
+body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.quickbar-card,.quick-links a,.pb-shortcut-item>a,.pb-shortcut-item>.pb-game-tile) :is(h1,h2,h3,h4,h5,h6,p,b,strong,small,span,label){
+ color:#f8e9d8!important;opacity:1!important;
 }
-body[data-pb-theme="dark"] #settings :is(h1,h2,h3,h4,h5,h6,p,span,label,strong,b,summary,small),
-body[data-pb-theme="dark"] #settings .pb-setting :is(h1,h2,h3,p,span,label,summary){
-opacity:1!important;
-}
-body[data-pb-theme="dark"] #settings :is(h1,h2,h3,h4,strong,b,summary){color:#fff0df!important}
-body[data-pb-theme="dark"] #settings :is(.pb-setting, .pb-setting-body, .cfg-row){opacity:1!important}
-body[data-pb-theme="dark"] #settings :is(.pb-setting, .pb-setting-body, .cfg-row)::before,
-body[data-pb-theme="dark"] #settings :is(.pb-setting, .pb-setting-body, .cfg-row)::after{filter:none!important}
-body[data-pb-theme="dark"] :is(.pb-header-illustration,.settings-mascot,.pb-mascot,.pb-pet,.mascot,.hero-art,.pb-room-art){
-opacity:1!important;filter:brightness(1.2) saturate(1.1)!important;mix-blend-mode:normal!important;position:relative;z-index:1;
-}
-body[data-pb-theme="dark"] #settings :is(.title,.settings-header,.pb-settings-header){
-background:transparent!important;filter:none!important;opacity:1!important;
-}
-body[data-pb-theme="dark"] #settings :is(.title,.settings-header,.pb-settings-header) :is(h1,h2,h3){
-color:#fff0df!important;opacity:1!important;
-}
-/* Shared card/button treatment on all pages, matching settings style */
-body[data-pb-theme="dark"] :is(button,.btn,.pb-button,.action-btn):not(.cfg-themes button):not(.bottomnav button){
-border-radius:14px;border-color:#785137;color:#ffe8ce;
-}
-body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card){
-border-radius:20px;border:1px solid #67452c;
-}
-
-
-/* FIX: ilustrações originais visíveis no tema escuro, sem blend, máscara ou opacidade herdada. */
-body[data-pb-theme="dark"] :is(img,svg,canvas,video,picture,picture img),
-body[data-pb-theme="dark"] #settings :is(img,svg,canvas,video,picture,picture img){
- opacity:1!important;filter:none!important;mix-blend-mode:normal!important;
-}
-body[data-pb-theme="dark"] #settings :is(.pb-settings-hero,.pb-settings-mascot,.settings-hero,.settings-mascot,.pb-setting-illustration){
- opacity:1!important;filter:none!important;mix-blend-mode:normal!important;
-}
-/* A arte transparente precisa de superfície clara própria, sem escurecer o desenho. */
-body[data-pb-theme="dark"] #settings :is(.pb-settings-hero,.pb-settings-mascot,.settings-hero,.settings-mascot) img{
- background:radial-gradient(ellipse at 50% 70%,#765036 0%,#4a3021 54%,transparent 75%);
- border-radius:24px;
-}
-body[data-pb-theme="dark"] #settings .pb-setting,
-body[data-pb-theme="dark"] #settings .pb-setting summary{
- color:#f8e8d5!important;
-}
-body[data-pb-theme="dark"] #settings :is(.pb-setting summary,.pb-setting summary *, .cfg-row,.cfg-row *, .pb-setting-body,.pb-setting-body *):not(img):not(svg):not(path){
- text-shadow:none;
-}
-body[data-pb-theme="dark"] #settings .pb-setting summary :is(svg,i),
-body[data-pb-theme="dark"] #settings .cfg-row :is(svg,i){color:#f0a044!important;stroke:#f0a044!important}
-/* Botões e painéis em todas as telas seguem a linguagem da página Configurações. */
-body[data-pb-theme="dark"] :is(button,.btn,[role="button"]):not(.cfg-themes button):not(.pb-theme-check){
- border-radius:14px;
-}
-body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.modal-content){
- border:1px solid #67452c!important;
- border-radius:20px!important;
-}
-body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.modal-content) :is(button,.btn,[role="button"]):not(.cfg-themes button){
- color:#f8e8d5;
- border-color:#7a5235;
-}
-body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.modal-content) :is(button,.btn,[role="button"]):hover{
- border-color:#f0a044;
-}
-
-
-/* POMBUDDY DARK GLOBAL V2 — referencia aprovada: cafe, chocolate, cobre e ambar.
-   Cobre todas as sections.screen e elementos de navegacao, nao so Configuracoes. */
-html:has(body[data-pb-theme="dark"]){background:#1c110b!important;color-scheme:dark}
-body[data-pb-theme="dark"]{--bg:#1c110b!important;--surface:#302016!important;--text:#fff1df!important;--muted:#c9ac92!important;--line:#67452c!important;--accent:#f39a30!important;background:#1c110b!important;color:#fff1df!important}
-body[data-pb-theme="dark"] :is(.screen,.screen.active,.screen-content,.app,.layout,.main,.content,main,.wrapper,.container){background-color:#1c110b!important;color:#fff1df!important}
-body[data-pb-theme="dark"] :is(.screen,.screen.active){min-height:100vh}
-body[data-pb-theme="dark"] :is(.sidebar,.side-nav,aside,.topbar,.app-header,.mobile-header,.bottomnav,.pb-mnav,.pb-mobile-nav,nav){background-color:#25170f!important;color:#ffe7ca!important;border-color:#67452c!important}
-body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.pb-cal-wrap,.pb-da-top,.analytics-metric,.task,.columns>.card,details,.modal-content,.pb-settings-grid>.card){background-color:#302016!important;color:#fff0df!important;border:1px solid #67452c!important;border-radius:20px!important;box-shadow:0 6px 20px #10090433}
-body[data-pb-theme="dark"] :is(h1,h2,h3,h4,h5,h6,p,label,strong,b,small,.title,.title *,summary,.task,.task *, .card *, .panel *){color:inherit}
-body[data-pb-theme="dark"] :is(.title,.title *,h1,h2,h3,h4,strong,b){color:#fff0df!important}
-body[data-pb-theme="dark"] :is(.card p,.panel p,.title p,.subtitle,small,.muted){color:#d2b9a3!important}
-body[data-pb-theme="dark"] :is(button,.btn,.back,.action-btn,[role="button"]):not(.cfg-themes button){background-color:#442a19;color:#ffe9cf!important;border:1px solid #815333!important;border-radius:14px}
-body[data-pb-theme="dark"] :is(button,.btn,.back,.action-btn,[role="button"]):not(.cfg-themes button):is(:hover,:focus-visible){border-color:#f39a30!important;background-color:#58351e}
-body[data-pb-theme="dark"] :is(button.active,.btn.active,.nav.active,.pb-mnav.active,[aria-selected="true"]){background-color:#a75a1d!important;color:#fff6e8!important;border-color:#e18a31!important}
-body[data-pb-theme="dark"] :is(input,select,textarea,.formrow input){background:#271910!important;color:#fff0df!important;border:1px solid #785039!important}
-body[data-pb-theme="dark"] :is(input,textarea)::placeholder{color:#bea28c!important}
-body[data-pb-theme="dark"] :is(.nav,.nav *, .pb-mnav,.pb-mnav *, .bottomnav,.bottomnav *){color:#ffe4c5}
-body[data-pb-theme="dark"] :is(.nav.active,.pb-mnav.active,.bottomnav .active){background:#a75a1d!important;color:#fff5e7!important}
-body[data-pb-theme="dark"] :is(hr,.line,.divider){border-color:#67452c!important}
-/* Nunca aplicar escurecimento em desenhos ou seus contêineres. */
-body[data-pb-theme="dark"] :is(img,picture,svg,canvas,video,.mascot,.hero-art,.pb-pet,.pb-mascot,.settings-hero,.settings-mascot,.pb-settings-hero,.pb-settings-mascot,.pb-room-art){filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
-body[data-pb-theme="dark"] :is(.settings-hero,.settings-mascot,.pb-settings-hero,.pb-settings-mascot,.hero-art,.mascot){isolation:isolate}
-body[data-pb-theme="dark"] #settings .title{background:transparent!important;opacity:1!important;filter:none!important}
-body[data-pb-theme="dark"] #settings .title :is(img,picture,svg){filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
-/* Manter imagens de cenarios como imagens: sem fundo marrom por cima. */
-body[data-pb-theme="dark"] :is(.focus-scene,.pb-room,.room-scene,.scene-art){filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
-/* Area inferior tambem escura, inclusive abaixo do ultimo cartao. */
-body[data-pb-theme="dark"] :is(#home,#settings,#agenda,#buddy,#analytics,#music,#goals,#friends,#games,#work,#reading,#studies){background-color:#1c110b!important}
+body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.quickbar-card) :is(small,.muted,.subtitle){color:#d0b7a1!important}
+body[data-pb-theme="dark"] :is(.title h1,.title h2,.title p,.title span){color:#f8e9d8!important}
+body[data-pb-theme="dark"] :is(.cfg-row,.cfg-row label,.pb-setting summary,.pb-setting summary b,.pb-setting-body){color:#f8e9d8!important}
+body[data-pb-theme="dark"] :is(input,select,textarea){background:#281a12!important;color:#fff1df!important;border-color:#80583b!important}
+body[data-pb-theme="dark"] :is(input,textarea)::placeholder{color:#c8ac95!important}
+body[data-pb-theme="dark"] :is(.btn,.back,.cfg-preview,.pb-setting button):not(.cfg-themes button){background:#492d1b!important;color:#ffead4!important;border:1px solid #80583b!important;border-radius:13px}
+body[data-pb-theme="dark"] :is(.btn,.back,.cfg-preview,.pb-setting button):not(.cfg-themes button):is(:hover,:focus-visible){border-color:#f49a30!important}
+body[data-pb-theme="dark"] :is(.nav.active,.pb-mnav.active,.bottomnav .active){background:#a75b1d!important;color:#fff6e9!important}
+body[data-pb-theme="dark"] :is(.nav,.bottomnav button,.pb-mnav){color:#ffe8cd!important}
+body[data-pb-theme="dark"] :is(.nav.active,.bottomnav .active) :is(span,b,small){color:#fff6e9!important}
+body[data-pb-theme="dark"] :is(.quick-links a,.pb-shortcut-item>a,.pb-shortcut-item>.pb-game-tile) :is(span,b,small){color:#fff0df!important}
+body[data-pb-theme="dark"] :is(.quick-links a,.pb-shortcut-item>a,.pb-shortcut-item>.pb-game-tile) :is(svg,i){color:#f4a046!important;stroke:#f4a046}
+body[data-pb-theme="dark"] #settings .pb-setting-body{background:transparent!important}
+body[data-pb-theme="dark"] #settings .pb-setting small{color:#d0b7a1!important}
+body[data-pb-theme="dark"] #settings .title{background:transparent!important}
+/* Ícones e mascotes: nunca escurecer ilustrações. */
+body[data-pb-theme="dark"] :is(img,picture,canvas,video,.pb-page-pet,.pb-header-illustration,.pb-settings-mascot,.settings-mascot,.mascot,.hero-art){filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
+body[data-pb-theme="dark"] :is(.pb-page-pet,.pb-header-illustration,.pb-settings-mascot,.settings-mascot,.mascot,.hero-art){isolation:isolate}
+body[data-pb-theme="dark"] :is(.pb-page-pet,.pb-header-illustration,.pb-settings-mascot,.settings-mascot,.mascot,.hero-art) img{filter:none!important;opacity:1!important}
+body[data-pb-theme="dark"] :is(.pb-page-pet,.pb-header-illustration,.pb-settings-mascot,.settings-mascot,.mascot,.hero-art)::before{filter:none!important}
+body[data-pb-theme="dark"] :is(.quick-links a,.pb-shortcut-item>a,.pb-shortcut-item>.pb-game-tile){background:#382519!important}
+body[data-pb-theme="dark"] :is(.bottomnav,.pb-mobile-nav){background:#26170f!important}
+body[data-pb-theme="dark"] :is(.bottomnav button,.pb-mobile-nav button){background:transparent!important;color:#ffe8cd!important}
+body[data-pb-theme="dark"] :is(.bottomnav button.active,.pb-mobile-nav button.active){background:#b96820!important;color:#fff7e9!important}
