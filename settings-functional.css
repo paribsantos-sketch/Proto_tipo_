@@ -1,7 +1,29 @@
-/* Configurações: tema e compactação */
-body[data-pb-theme="dark"] #settings{background:#251e1b!important;color:#f7e8d6!important}
-body[data-pb-theme="green"] #settings{background:#f2f7e7!important;color:#345326!important}
-body[data-pb-theme="purple"] #settings{background:#f6efff!important;color:#553477!important}
-#settings .cfg-themes button.pb-theme-selected{outline:3px solid #e68b27!important;outline-offset:2px}
+/* Temas consistentes: paletas aplicadas sem filtros ou overlays escuros. */
+#settings .cfg-themes button{position:relative;border-radius:15px!important;outline:0!important;box-shadow:none!important;overflow:visible}
+#settings .cfg-themes button.pb-theme-selected{outline:2px solid var(--pb-theme-ring,#df8124)!important;outline-offset:2px!important}
+#settings .cfg-themes button .pb-theme-check{position:absolute;top:4px;right:5px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e7821d;color:white;font-size:20px;font-weight:800;box-shadow:0 1px 5px #6c391f55;pointer-events:none}
+#settings .cfg-themes button:not(.pb-theme-selected) .pb-theme-check{display:none!important}
+#settings .cfg-themes button img{filter:none!important;opacity:1!important}
+#settings .cfg-pet,#settings .cfg-row:has(.cfg-pet){display:none!important}
+body[data-pb-theme] #settings{filter:none!important;opacity:1!important;isolation:isolate}
+body[data-pb-theme] #settings::before,body[data-pb-theme] #settings::after{filter:none!important;opacity:0!important;pointer-events:none!important}
+body[data-pb-theme] #settings .pb-setting,body[data-pb-theme] #settings .pb-setting-body{filter:none!important;opacity:1!important}
+body[data-pb-theme="dark"]{--pb-theme-ring:#c89d72;--page-accent:#c48d5a}
+body[data-pb-theme="dark"] #settings{background:#282422!important;color:#f8ead9!important}
+body[data-pb-theme="dark"] #settings .title{background:#302a27!important;color:#f8ead9!important}
+body[data-pb-theme="dark"] #settings .pb-setting{background:#39322d!important;border-color:#655449!important;color:#f8ead9!important}
+body[data-pb-theme="dark"] #settings .cfg-row{border-color:#645348!important;color:#f8ead9!important}
+body[data-pb-theme="dark"] #settings .pb-setting small{color:#cfbcaa!important}
+body[data-pb-theme="dark"] #settings select{background:#504238!important;color:#fff3e5!important;border-color:#8d7661!important}
+body[data-pb-theme="green"]{--pb-theme-ring:#608e48;--page-accent:#679b50}
+body[data-pb-theme="green"] #settings{background:#edf4e9!important;color:#294a32!important}
+body[data-pb-theme="green"] #settings .pb-setting{background:#fafdf7!important;border-color:#c5dac0!important;color:#294a32!important}
+body[data-pb-theme="green"] #settings .cfg-row{border-color:#d8e5d3!important}
+body[data-pb-theme="green"] #settings .cfg-preview{background:#e1efd9!important;color:#386b37!important}
+body[data-pb-theme="purple"]{--pb-theme-ring:#8d68ba;--page-accent:#906bc3}
+body[data-pb-theme="purple"] #settings{background:#f3effb!important;color:#49355d!important}
+body[data-pb-theme="purple"] #settings .pb-setting{background:#fffaff!important;border-color:#dac9ed!important;color:#49355d!important}
+body[data-pb-theme="purple"] #settings .cfg-row{border-color:#e6dcef!important}
+body[data-pb-theme="purple"] #settings .cfg-preview{background:#e9dafa!important;color:#62438a!important}
 body.pb-compact-mode #settings .pb-setting{padding:10px!important;margin-block:6px!important}
 body.pb-compact-mode #settings .pb-setting-body{gap:6px!important}
