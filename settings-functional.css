@@ -128,3 +128,13 @@ body[data-pb-theme="dark"] #friends .fr-card>header{background:#4c2d1d!important
 body[data-pb-theme="dark"] #friends .fr-person{background:#402a1d!important;border-color:#80583d!important}
 body[data-pb-theme="dark"] #friends .fr-person small{color:#dcc3aa!important}
 body[data-pb-theme="dark"] #friends .fr-person button,body[data-pb-theme="dark"] #friends .fr-bottom button{background:#5b3822!important;color:#ffe6c7!important;border-color:#aa7449!important}
+
+
+/* Agenda: remover somente os dois cartões redundantes inseridos
+   diretamente no fim da página; preservar o resumo real .ag-focus. */
+#agenda > .columns {display:none!important}
+#agenda.active {min-height:0!important;height:auto!important;padding-bottom:16px!important}
+@media(max-width:700px){
+ #agenda.active {padding-bottom:8px!important}
+ #agenda .ag-layout{margin-bottom:0!important}
+}
