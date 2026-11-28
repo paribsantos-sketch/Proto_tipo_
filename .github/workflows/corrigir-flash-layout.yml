@@ -1,0 +1,60 @@
+name: Corrigir flash de layout antigo no PomBuddy
+on:
+  push:
+    paths:
+      - '.github/workflows/corrigir-flash-layout.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  corrigir-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aplicar estilos antes de renderizar e sincronizar inicializacao
+        shell: python
+        run: |
+          from pathlib import Path
+          import re
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          marker = 'pb-no-old-layout-flash-20261128'
+          if marker in s:
+              print('Correcao ja aplicada')
+              raise SystemExit(0)
+          head = re.search(r'</head\s*>', s, re.I)
+          if not head:
+              raise RuntimeError('Nao foi encontrado </head>')
+          style_pattern = re.compile(r'<style\b[^>]*>[\s\S]*?</style\s*>', re.I)
+          scripts = list(re.finditer(r'<script\b[^>]*>[\s\S]*?</script\s*>', s, re.I))
+          styles = [m for m in style_pattern.finditer(s) if not any(sc.start() < m.start() < sc.end() for sc in scripts)]
+          if len(styles) < 30:
+              raise RuntimeError(f'Quantidade inesperada de estilos: {len(styles)}')
+          css = '\n'.join(m.group() for m in styles)
+          without = style_pattern.sub('', s)
+          head_end = re.search(r'</head\s*>', without, re.I)
+          boot = '''<script id="pb-no-old-layout-flash-20261128">document.documentElement.classList.add('pb-initializing');</script>
+          <style id="pb-boot-visibility">html.pb-initializing body{visibility:hidden!important}</style>'''
+          s = without[:head_end.start()] + boot + css + without[head_end.start():]
+          reveal = '''<script id="pb-boot-reveal">(()=>{const reveal=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('pb-initializing')));if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});else reveal();setTimeout(()=>document.documentElement.classList.remove('pb-initializing'),2500)})();</script>'''
+          if not re.search(r'</body\s*>',s,re.I):
+              raise RuntimeError('Nao foi encontrado </body>')
+          s = re.sub(r'</body\s*>',lambda m: reveal+m.group(),s,count=1,flags=re.I)
+          p.write_text(s,encoding='utf-8')
+          print(f'Movidos {len(styles)} blocos CSS para o head. HTML: {len(s)} caracteres')
+      - name: Validar HTML gerado
+        shell: python
+        run: |
+          from pathlib import Path
+          import re
+          s=Path('index.html').read_text(encoding='utf-8')
+          assert 'pb-no-old-layout-flash-20261128' in s
+          assert s.count('<style') >= 50
+          assert s.index('pb-boot-visibility') < s.lower().index('</head>')
+          assert s.index('pb-boot-reveal') > s.lower().index('</head>')
+      - name: Publicar correcao
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || (git commit -m "fix: impedir flash do layout antigo no carregamento" && git push)
