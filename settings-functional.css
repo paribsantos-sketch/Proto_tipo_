@@ -27,3 +27,37 @@ body[data-pb-theme="purple"] #settings .cfg-row{border-color:#e6dcef!important}
 body[data-pb-theme="purple"] #settings .cfg-preview{background:#e9dafa!important;color:#62438a!important}
 body.pb-compact-mode #settings .pb-setting{padding:10px!important;margin-block:6px!important}
 body.pb-compact-mode #settings .pb-setting-body{gap:6px!important}
+
+
+/* Correção visual dos quatro temas: não escurecer o conteúdo com filtros. */
+#settings, #settings *{filter:none!important}
+#settings .pb-setting{opacity:1!important}
+#settings .cfg-themes button{isolation:isolate}
+#settings .cfg-themes button.pb-theme-selected{outline:2px solid var(--pb-theme-ring,#df8124)!important;outline-offset:2px!important}
+#settings .cfg-themes button .pb-theme-check{z-index:5;top:3px;right:3px}
+#settings .cfg-themes button:not(.pb-theme-selected) .pb-theme-check{display:none!important}
+#settings .cfg-themes button:first-child:not(.pb-theme-selected)::after{content:"";position:absolute;z-index:3;top:3px;right:3px;width:30%;height:27%;border-radius:0 11px 0 18px;background:linear-gradient(145deg,#f8c17b,#f6a64b);pointer-events:none}
+/* Os fundos dos cartões acompanham o tema, sem mistura de fundo preto com cartão branco. */
+body[data-pb-theme="dark"] #settings,
+body[data-pb-theme="dark"] #settings .screen-content{background:#292321!important;color:#f5e7d8!important}
+body[data-pb-theme="dark"] #settings .pb-setting,
+body[data-pb-theme="dark"] #settings .card,
+body[data-pb-theme="dark"] #settings .pb-setting-body{background:#40352f!important;color:#f5e7d8!important;border-color:#766154!important}
+body[data-pb-theme="dark"] #settings .pb-setting summary,
+body[data-pb-theme="dark"] #settings .pb-setting summary b,
+body[data-pb-theme="dark"] #settings .pb-setting label,
+body[data-pb-theme="dark"] #settings .cfg-row,
+body[data-pb-theme="dark"] #settings .cfg-row span{color:#f5e7d8!important}
+body[data-pb-theme="dark"] #settings .cfg-preview,
+body[data-pb-theme="dark"] #settings button:not(.cfg-themes button),
+body[data-pb-theme="dark"] #settings select{background:#59473b!important;color:#fff1df!important;border-color:#8e745f!important}
+body[data-pb-theme="dark"] #settings .pb-setting small{color:#cdb8a6!important}
+body[data-pb-theme="green"] #settings{background:#edf5eb!important;color:#2e4938!important}
+body[data-pb-theme="green"] #settings .pb-setting,
+body[data-pb-theme="green"] #settings .card{background:#fafff8!important;color:#2e4938!important;border-color:#bcd6b8!important}
+body[data-pb-theme="green"] #settings .cfg-row{color:#2e4938!important}
+body[data-pb-theme="purple"] #settings{background:#f3eff9!important;color:#4e3a63!important}
+body[data-pb-theme="purple"] #settings .pb-setting,
+body[data-pb-theme="purple"] #settings .card{background:#fffbff!important;color:#4e3a63!important;border-color:#d7c6e8!important}
+body[data-pb-theme="purple"] #settings .cfg-row{color:#4e3a63!important}
+#settings .cfg-pet,#settings .cfg-row:has(.cfg-pet){display:none!important}
