@@ -45,3 +45,36 @@ body[data-pb-theme="dark"] :is(.quick-links a,.pb-shortcut-item>a,.pb-shortcut-i
 body[data-pb-theme="dark"] :is(.bottomnav,.pb-mobile-nav){background:#26170f!important}
 body[data-pb-theme="dark"] :is(.bottomnav button,.pb-mobile-nav button){background:transparent!important;color:#ffe8cd!important}
 body[data-pb-theme="dark"] :is(.bottomnav button.active,.pb-mobile-nav button.active){background:#b96820!important;color:#fff7e9!important}
+
+
+/* Correção de contraste para os componentes REAIS das telas (v8, agenda, home). */
+body[data-pb-theme="dark"] #home :is(.home-summary,.home-bottom>.card,.pb-da-top,.pb-home-quick button,.pb-home-metrics,.stats,.stat,.home-agenda),
+body[data-pb-theme="dark"] #agenda :is(.pb-cal-wrap,.ag-layout>.card,.ag-layout .card,.ag-tabs button,.ag-form-card,.ag-focus,.pb-ag-grid>.card),
+body[data-pb-theme="dark"] #buddy :is(.v8-hero,.v8-help,.v8-conversation,.v8-suggestions,.v8-grid button,.v8-chips button,.v8-chat,.v8-card,.v8-panel),
+body[data-pb-theme="dark"] #more :is(.card,.panel,button){
+ background:#302016!important;color:#fff0dc!important;border-color:#755039!important;
+}
+body[data-pb-theme="dark"] #home :is(.pb-home-quick button,.home-summary,.home-bottom>.card,.pb-home-metrics) :is(h1,h2,h3,p,span,small,strong,b),
+body[data-pb-theme="dark"] #agenda :is(.pb-cal-wrap,.ag-layout,.ag-tabs,.ag-legend) :is(h1,h2,h3,p,span,small,strong,b,button),
+body[data-pb-theme="dark"] #buddy :is(.v8-help,.v8-grid,.v8-chips,.v8-hero,.v8-conversation) :is(h1,h2,h3,p,span,small,strong,b,button){
+ color:#f7e7d3!important;opacity:1!important;text-shadow:none!important;
+}
+body[data-pb-theme="dark"] #home .pb-home-quick button,
+body[data-pb-theme="dark"] #agenda .ag-tabs button,
+body[data-pb-theme="dark"] #buddy .v8-grid button{
+ background:#3b271b!important;border:1px solid #845839!important;color:#fff0dc!important;
+}
+body[data-pb-theme="dark"] #home .pb-home-quick button.active,
+body[data-pb-theme="dark"] #agenda .ag-tabs button.active{
+ background:#b96a25!important;color:#fff8eb!important;
+}
+body[data-pb-theme="dark"] #agenda :is(.pb-cal-month,.pb-cal-days button,.pb-cal-week span,.ag-legend span,.pb-cal-selected){color:#f7e7d3!important;opacity:1!important}
+body[data-pb-theme="dark"] #agenda .pb-cal-days button{background:#352318!important;border:1px solid #755039!important}
+body[data-pb-theme="dark"] #agenda .pb-cal-days button:is(.active,.selected,[aria-selected="true"]){background:#e18b2b!important;color:#23150d!important}
+body[data-pb-theme="dark"] #buddy .v8-grid button svg,
+body[data-pb-theme="dark"] #home .pb-home-quick button svg{color:#f3a247!important;stroke:#f3a247!important}
+body[data-pb-theme="dark"] #buddy :is(.bubble,.v8-bubble){background:#4b315b!important;color:#fff0fa!important}
+body[data-pb-theme="dark"] #buddy :is(.v8-conversation,.v8-chat,.chat){background:#302016!important}
+body[data-pb-theme="dark"] #buddy :is(.v8-hero,.v8-help,.v8-conversation,.v8-suggestions) img{opacity:1!important;filter:none!important;mix-blend-mode:normal!important}
+body[data-pb-theme="dark"] #home .welcome p{color:#d9bea7!important}
+body[data-pb-theme="dark"] :is(.screen,.card,.panel) [style*="color: #fff"],body[data-pb-theme="dark"] :is(.screen,.card,.panel) [style*="color:#fff"]{color:#fff0dc!important}
