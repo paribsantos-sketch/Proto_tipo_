@@ -1,0 +1,86 @@
+name: Corrigir Pomodoro e Agenda no HTML principal
+on:
+  push:
+    paths:
+      - '.github/workflows/corrigir-foco-agenda.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  corrigir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Corrigir origem dos problemas
+        shell: python
+        run: |
+          from pathlib import Path
+          import re
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          before=s
+          # Os cartões duplicados são criados dinamicamente; remover a criação.
+          pattern=r"const ag=\$\('#agenda'\),extra=el\('div','columns'\);extra\.append\(card\('Seu dia em foco','<p>Consulte seus compromissos na agenda\.</p>'\),card\('Próximos compromissos','<p>Selecione uma data no calendário\.</p>'\)\);ag\.append\(extra\);"
+          s,n=re.subn(pattern,"",s)
+          print('Cartoes duplicados removidos:',n)
+          # Não rolar a tela quando abre a engrenagem: essa rolagem causa deslocamentos.
+          s,k=re.subn(r"if\(!panel\.hidden\)panel\.scrollIntoView\(\{block:'nearest',behavior:'smooth'\}\)","",s)
+          print('Rolagem automatica removida:',k)
+          if n!=1 and 'Consulte seus compromissos na agenda.</p>' in s:
+              raise RuntimeError('Nao foi possivel localizar a criacao dos cartoes; abortando')
+          if k==0 and 'panel.scrollIntoView' in s:
+              raise RuntimeError('Nao foi possivel remover a rolagem; abortando')
+          # Estilo local junto ao HTML, não dependente de CSS externo.
+          marker='pb-foco-agenda-fix-20261128'
+          style="""
+          <style id="pb-foco-agenda-fix-20261128">
+          @media(max-width:800px){
+            #pomodoro .pb-room:has(>.pb-room-panel:not([hidden])),
+            #games .pb-room:has(>.pb-room-panel:not([hidden])){
+              overflow:visible!important;isolation:auto!important;
+              transform:none!important;translate:none!important;
+            }
+            :is(#pomodoro,#games) .pb-room>.pb-room-panel:not([hidden]){
+              display:block!important;position:absolute!important;
+              inset:auto!important;top:50%!important;left:50%!important;
+              right:auto!important;bottom:auto!important;
+              transform:translate(-50%,-50%)!important;
+              width:min(510px,calc(100% - 24px))!important;
+              max-width:calc(100vw - 24px)!important;
+              max-height:min(72dvh,650px)!important;
+              min-width:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+              box-sizing:border-box!important;margin:0!important;
+              z-index:9999!important;
+            }
+            :is(#pomodoro,#games) .pb-room>.pb-ring,
+            :is(#pomodoro,#games) .pb-room>.pb-room-art,
+            :is(#pomodoro,#games) .pb-room>.pb-room-actions{
+              flex-shrink:0!important;
+            }
+          }
+          #agenda>.columns{display:none!important}
+          #agenda.active{height:auto!important;min-height:0!important}
+          </style>
+          """
+          if marker not in s:
+              m=re.search(r'</head\s*>',s,re.I)
+              if not m: raise RuntimeError('head ausente')
+              s=s[:m.start()]+style+s[m.start():]
+          if s!=before:
+              p.write_text(s,encoding='utf-8')
+          css=Path('settings-functional.css')
+          if css.exists():
+              c=css.read_text(encoding='utf-8')
+              tag='/* Correção: configurações de foco como modal central, sem deslocar o cenário.'
+              if tag in c:
+                  c=c[:c.index(tag)].rstrip()+'\n'
+                  css.write_text(c,encoding='utf-8')
+          print('Validacao concluida; tamanho HTML:',len(s))
+      - name: Publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html settings-functional.css
+          git diff --cached --quiet || (git commit -m "fix: remover cartoes extras da agenda e estabilizar modal do foco" && git push)
