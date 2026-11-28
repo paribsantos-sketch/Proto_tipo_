@@ -101,3 +101,34 @@ body[data-pb-theme="green"] :is(.app,.layout,main){background:#eaf2e3}
 body[data-pb-theme="purple"] :is(.app,.layout,main){background:#f0eaf7}
 body[data-pb-theme="green"] :is(.card,.panel,.pb-setting){background:#fcfff9;border-color:#bdd1b9}
 body[data-pb-theme="purple"] :is(.card,.panel,.pb-setting){background:#fffcff;border-color:#d5c3e5}
+
+
+/* Dark theme legibility patch: never dim illustrations, headings, icons, or navigation. */
+body[data-pb-theme="dark"] #settings :is(img,svg,picture,figure,canvas),
+body[data-pb-theme="dark"] :is(img,svg,picture,figure,canvas){
+opacity:1!important;filter:none!important;mix-blend-mode:normal!important;
+}
+body[data-pb-theme="dark"] #settings :is(h1,h2,h3,h4,h5,h6,p,span,label,strong,b,summary,small),
+body[data-pb-theme="dark"] #settings .pb-setting :is(h1,h2,h3,p,span,label,summary){
+opacity:1!important;
+}
+body[data-pb-theme="dark"] #settings :is(h1,h2,h3,h4,strong,b,summary){color:#fff0df!important}
+body[data-pb-theme="dark"] #settings :is(.pb-setting, .pb-setting-body, .cfg-row){opacity:1!important}
+body[data-pb-theme="dark"] #settings :is(.pb-setting, .pb-setting-body, .cfg-row)::before,
+body[data-pb-theme="dark"] #settings :is(.pb-setting, .pb-setting-body, .cfg-row)::after{filter:none!important}
+body[data-pb-theme="dark"] :is(.pb-header-illustration,.settings-mascot,.pb-mascot,.pb-pet,.mascot,.hero-art,.pb-room-art){
+opacity:1!important;filter:brightness(1.2) saturate(1.1)!important;mix-blend-mode:normal!important;position:relative;z-index:1;
+}
+body[data-pb-theme="dark"] #settings :is(.title,.settings-header,.pb-settings-header){
+background:transparent!important;filter:none!important;opacity:1!important;
+}
+body[data-pb-theme="dark"] #settings :is(.title,.settings-header,.pb-settings-header) :is(h1,h2,h3){
+color:#fff0df!important;opacity:1!important;
+}
+/* Shared card/button treatment on all pages, matching settings style */
+body[data-pb-theme="dark"] :is(button,.btn,.pb-button,.action-btn):not(.cfg-themes button):not(.bottomnav button){
+border-radius:14px;border-color:#785137;color:#ffe8ce;
+}
+body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card){
+border-radius:20px;border:1px solid #67452c;
+}
