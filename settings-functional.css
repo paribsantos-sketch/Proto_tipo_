@@ -171,3 +171,33 @@ body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-car
 body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.modal-content) :is(button,.btn,[role="button"]):hover{
  border-color:#f0a044;
 }
+
+
+/* POMBUDDY DARK GLOBAL V2 — referencia aprovada: cafe, chocolate, cobre e ambar.
+   Cobre todas as sections.screen e elementos de navegacao, nao so Configuracoes. */
+html:has(body[data-pb-theme="dark"]){background:#1c110b!important;color-scheme:dark}
+body[data-pb-theme="dark"]{--bg:#1c110b!important;--surface:#302016!important;--text:#fff1df!important;--muted:#c9ac92!important;--line:#67452c!important;--accent:#f39a30!important;background:#1c110b!important;color:#fff1df!important}
+body[data-pb-theme="dark"] :is(.screen,.screen.active,.screen-content,.app,.layout,.main,.content,main,.wrapper,.container){background-color:#1c110b!important;color:#fff1df!important}
+body[data-pb-theme="dark"] :is(.screen,.screen.active){min-height:100vh}
+body[data-pb-theme="dark"] :is(.sidebar,.side-nav,aside,.topbar,.app-header,.mobile-header,.bottomnav,.pb-mnav,.pb-mobile-nav,nav){background-color:#25170f!important;color:#ffe7ca!important;border-color:#67452c!important}
+body[data-pb-theme="dark"] :is(.card,.panel,.pb-setting,.pb-home-card,.pb-ag-card,.pb-cal-wrap,.pb-da-top,.analytics-metric,.task,.columns>.card,details,.modal-content,.pb-settings-grid>.card){background-color:#302016!important;color:#fff0df!important;border:1px solid #67452c!important;border-radius:20px!important;box-shadow:0 6px 20px #10090433}
+body[data-pb-theme="dark"] :is(h1,h2,h3,h4,h5,h6,p,label,strong,b,small,.title,.title *,summary,.task,.task *, .card *, .panel *){color:inherit}
+body[data-pb-theme="dark"] :is(.title,.title *,h1,h2,h3,h4,strong,b){color:#fff0df!important}
+body[data-pb-theme="dark"] :is(.card p,.panel p,.title p,.subtitle,small,.muted){color:#d2b9a3!important}
+body[data-pb-theme="dark"] :is(button,.btn,.back,.action-btn,[role="button"]):not(.cfg-themes button){background-color:#442a19;color:#ffe9cf!important;border:1px solid #815333!important;border-radius:14px}
+body[data-pb-theme="dark"] :is(button,.btn,.back,.action-btn,[role="button"]):not(.cfg-themes button):is(:hover,:focus-visible){border-color:#f39a30!important;background-color:#58351e}
+body[data-pb-theme="dark"] :is(button.active,.btn.active,.nav.active,.pb-mnav.active,[aria-selected="true"]){background-color:#a75a1d!important;color:#fff6e8!important;border-color:#e18a31!important}
+body[data-pb-theme="dark"] :is(input,select,textarea,.formrow input){background:#271910!important;color:#fff0df!important;border:1px solid #785039!important}
+body[data-pb-theme="dark"] :is(input,textarea)::placeholder{color:#bea28c!important}
+body[data-pb-theme="dark"] :is(.nav,.nav *, .pb-mnav,.pb-mnav *, .bottomnav,.bottomnav *){color:#ffe4c5}
+body[data-pb-theme="dark"] :is(.nav.active,.pb-mnav.active,.bottomnav .active){background:#a75a1d!important;color:#fff5e7!important}
+body[data-pb-theme="dark"] :is(hr,.line,.divider){border-color:#67452c!important}
+/* Nunca aplicar escurecimento em desenhos ou seus contêineres. */
+body[data-pb-theme="dark"] :is(img,picture,svg,canvas,video,.mascot,.hero-art,.pb-pet,.pb-mascot,.settings-hero,.settings-mascot,.pb-settings-hero,.pb-settings-mascot,.pb-room-art){filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
+body[data-pb-theme="dark"] :is(.settings-hero,.settings-mascot,.pb-settings-hero,.pb-settings-mascot,.hero-art,.mascot){isolation:isolate}
+body[data-pb-theme="dark"] #settings .title{background:transparent!important;opacity:1!important;filter:none!important}
+body[data-pb-theme="dark"] #settings .title :is(img,picture,svg){filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
+/* Manter imagens de cenarios como imagens: sem fundo marrom por cima. */
+body[data-pb-theme="dark"] :is(.focus-scene,.pb-room,.room-scene,.scene-art){filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
+/* Area inferior tambem escura, inclusive abaixo do ultimo cartao. */
+body[data-pb-theme="dark"] :is(#home,#settings,#agenda,#buddy,#analytics,#music,#goals,#friends,#games,#work,#reading,#studies){background-color:#1c110b!important}
