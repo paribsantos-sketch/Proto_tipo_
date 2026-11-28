@@ -1,0 +1,43 @@
+/* PomBuddy — configurações funcionais, sem painel Pomodoro. */
+(()=>{'use strict';
+const ID='pb-settings-functional-20261128';
+function init(){
+const root=document.querySelector('#settings .pb-settings-grid');if(!root||root.dataset.functional)return;
+root.dataset.functional='1';
+const bodies=[...root.querySelectorAll('.pb-setting-body')];if(bodies.length<5)return;
+const store='pb-functional-prefs-v1';
+let prefs={};try{prefs=JSON.parse(localStorage.getItem(store)||'{}')}catch{}
+const save=()=>localStorage.setItem(store,JSON.stringify(prefs));
+const inform=t=>{if(typeof notify==='function')notify(t);else alert(t)};
+const settings=document.querySelector('#settings');
+const timer=bodies[0].closest('details');if(timer)timer.remove();
+const originalSave=[...root.querySelectorAll('button')].find(b=>b.textContent.trim()==='Salvar');
+const themeButtons=[...bodies[2].querySelectorAll('.cfg-themes button')];
+const colors={default:['#fff7eb','#663716','#f18b25'],dark:['#251e1b','#f7e8d6','#b87d53'],green:['#f2f7e7','#345326','#81a64d'],purple:['#f6efff','#553477','#aa80db']};
+let activeTheme=prefs.theme||'default';
+const applyTheme=()=>{const c=colors[activeTheme]||colors.default;document.documentElement.style.setProperty('--pb-user-bg',c[0]);document.documentElement.style.setProperty('--pb-user-text',c[1]);document.documentElement.style.setProperty('--pb-user-accent',c[2]);document.body.dataset.pbTheme=activeTheme;themeButtons.forEach((b,i)=>{b.classList.toggle('pb-theme-selected',['default','dark','green','purple'][i]===activeTheme);b.setAttribute('aria-pressed',String(['default','dark','green','purple'][i]===activeTheme))})};
+themeButtons.forEach((b,i)=>b.onclick=()=>{activeTheme=['default','dark','green','purple'][i];prefs.theme=activeTheme;save();applyTheme();inform('Tema aplicado')});
+const pet=bodies[2].querySelector('.cfg-pet');if(pet)pet.onclick=()=>{if(typeof show==='function')show('profile');else inform('Abra seu perfil para trocar o mascote')};
+const compact=bodies[2].querySelector('input[type=checkbox]');if(compact){compact.checked=!!prefs.compact;compact.onchange=()=>{prefs.compact=compact.checked;save();document.body.classList.toggle('pb-compact-mode',compact.checked)};document.body.classList.toggle('pb-compact-mode',compact.checked)}
+const sound=bodies[1],ambient=sound.querySelector('[data-pref=ambient]'),finish=sound.querySelector('[data-pref=finish]'),volume=sound.querySelector('[data-pref=volume]'),soundCheck=sound.querySelector('input[type=checkbox]');
+if(ambient){ambient.innerHTML='<option>Chuva leve</option><option>Ruído branco</option><option>Silêncio</option>';ambient.value=prefs.ambient||'Chuva leve'}
+if(finish){finish.innerHTML='<option>Sininho</option><option>Beep</option><option>Silêncio</option>';finish.value=prefs.finish||'Sininho'}
+if(volume)volume.value=prefs.volume??80;
+if(soundCheck)soundCheck.checked=prefs.sounds!==false;
+let audioCtx;
+function tone(freq=880,duration=.2){if(soundCheck&&!soundCheck.checked)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audioCtx=audioCtx||new A();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(Math.max(.001,(Number(volume?.value)||80)/100*.12),audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.01)}
+function previewAmbient(){if(ambient?.value==='Silêncio')return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audioCtx=audioCtx||new A();const buffer=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*.8),audioCtx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.18;const src=audioCtx.createBufferSource(),gain=audioCtx.createGain();src.buffer=buffer;gain.gain.value=(Number(volume?.value)||80)/100*.4;src.connect(gain).connect(audioCtx.destination);src.start()}
+sound.querySelectorAll('.cfg-preview').forEach((b,i)=>b.onclick=()=>i===0?previewAmbient():finish?.value!=='Silêncio'&&tone(finish?.value==='Beep'?620:1100));
+sound.querySelectorAll('[data-pref],input[type=checkbox]').forEach(e=>e.addEventListener('change',()=>{prefs[e.dataset.pref||'sounds']=e.type==='checkbox'?e.checked:e.value;save()}));
+if(volume){volume.addEventListener('input',()=>{const out=sound.querySelector('output');if(out)out.textContent=volume.value+'%';prefs.volume=volume.value;save()});const out=sound.querySelector('output');if(out)out.textContent=volume.value+'%'}
+const notif=bodies[3];notif.querySelectorAll('input').forEach(e=>{const k=e.dataset.pref||'pause';e.checked=prefs[k]??e.checked;e.addEventListener('change',()=>{prefs[k]=e.checked;save();if(e.checked&&'Notification'in window&&Notification.permission==='default')Notification.requestPermission()})});
+const acc=bodies[4],buttons=[...acc.querySelectorAll('.cfg-actions button')];
+if(buttons[0])buttons[0].onclick=()=>{const current=typeof pbProfile!=='undefined'?pbProfile:null;const name=prompt('Nome do perfil:',current?.name||'');if(name===null)return;const clean=name.trim();if(!clean)return inform('Informe um nome válido');if(current){current.name=clean;try{localStorage.setItem('pb-profile',JSON.stringify(current))}catch{}}acc.querySelector('#pbSettingsName')&&(acc.querySelector('#pbSettingsName').textContent=clean);inform('Nome atualizado neste dispositivo')};
+if(buttons[1])buttons[1].onclick=()=>{const email=typeof pbProfile!=='undefined'?pbProfile?.email:null;inform(email?'Para alterar a senha com segurança, use a recuperação de senha na tela de login.':'Entre na sua conta e use a recuperação de senha na tela de login.')};
+if(buttons[2])buttons[2].onclick=()=>{if(typeof show==='function')show('profile');inform('Consulte seu plano na área de perfil')};
+if(originalSave)originalSave.onclick=()=>{save();inform('Preferências salvas neste dispositivo')};
+applyTheme();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,250));else setTimeout(init,250);
+setInterval(()=>{const root=document.querySelector('#settings .pb-settings-grid');if(root&&!root.dataset.functional)init()},2000);
+})();
