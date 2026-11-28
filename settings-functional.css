@@ -1,0 +1,7 @@
+/* Configurações: tema e compactação */
+body[data-pb-theme="dark"] #settings{background:#251e1b!important;color:#f7e8d6!important}
+body[data-pb-theme="green"] #settings{background:#f2f7e7!important;color:#345326!important}
+body[data-pb-theme="purple"] #settings{background:#f6efff!important;color:#553477!important}
+#settings .cfg-themes button.pb-theme-selected{outline:3px solid #e68b27!important;outline-offset:2px}
+body.pb-compact-mode #settings .pb-setting{padding:10px!important;margin-block:6px!important}
+body.pb-compact-mode #settings .pb-setting-body{gap:6px!important}
