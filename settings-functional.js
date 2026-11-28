@@ -25,13 +25,22 @@ if(finish){finish.innerHTML='<option>Sininho</option><option>Beep</option><optio
 if(volume)volume.value=prefs.volume??80;
 // O controle de volume deve alterar ganho de audio, nunca playbackRate.
 const pbAudioState=window.__pbAudioState||(window.__pbAudioState={});
-const syncVolume=()=>{const level=Math.max(0,Math.min(1,Number(volume?.value??80)/100));pbAudioState.volume=level;document.querySelectorAll('audio,video').forEach(el=>{try{el.volume=level;if(soundCheck&&!soundCheck.checked)el.muted=true;else el.muted=false}catch{}})};
+const syncVolume=()=>{const level=Math.max(0,Math.min(1,Number(volume?.value??80)/100));pbAudioState.volume=level;rain.volume=level;document.querySelectorAll('audio,video').forEach(el=>{try{el.volume=level;if(soundCheck&&!soundCheck.checked)el.muted=true;else el.muted=false}catch{}})};
 if(!pbAudioState.installed){pbAudioState.installed=true;const origPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...args){try{if(Number.isFinite(pbAudioState.volume))this.volume=pbAudioState.volume}catch{}return origPlay.apply(this,args)};new MutationObserver(()=>{document.querySelectorAll('audio,video').forEach(el=>{if(!el.dataset.pbVolumeManaged){el.dataset.pbVolumeManaged='1';if(Number.isFinite(pbAudioState.volume))el.volume=pbAudioState.volume}})}).observe(document.documentElement,{childList:true,subtree:true})}
 
 if(soundCheck)soundCheck.checked=prefs.sounds!==false;
 let audioCtx;
 function tone(freq=880,duration=.2){if(soundCheck&&!soundCheck.checked)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audioCtx=audioCtx||new A();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(Math.max(.001,(Number(volume?.value??80))/100*.12),audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.01)}
-function previewAmbient(){if(ambient?.value==='Silêncio')return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audioCtx=audioCtx||new A();const buffer=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*.8),audioCtx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.18;const src=audioCtx.createBufferSource(),gain=audioCtx.createGain();src.buffer=buffer;gain.gain.value=(Number(volume?.value)||80)/100*.4;src.connect(gain).connect(audioCtx.destination);src.start()}
+const rain=window.__pbRainPlayer||(window.__pbRainPlayer=new Audio('./assets/chuva-trovoes.opus'));
+rain.loop=true;rain.preload='none';
+rain.addEventListener('error',()=>{if(ambient?.value==='Chuva leve')inform('O arquivo de chuva ainda não foi publicado no servidor')});
+function previewAmbient(){
+ if(ambient?.value==='Silêncio'){rain.pause();return}
+ if(ambient?.value!=='Chuva leve'){rain.pause();inform('Esse som ainda não está disponível');return}
+ if(!rain.paused){rain.pause();return}
+ rain.volume=Math.max(0,Math.min(1,Number(volume?.value??80)/100));
+ rain.play().catch(()=>inform('Não foi possível reproduzir o arquivo de chuva'));
+}
 sound.querySelectorAll('.cfg-preview').forEach((b,i)=>b.onclick=()=>i===0?previewAmbient():finish?.value!=='Silêncio'&&tone(finish?.value==='Beep'?620:1100));
 sound.querySelectorAll('[data-pref],input[type=checkbox]').forEach(e=>e.addEventListener('change',()=>{prefs[e.dataset.pref||'sounds']=e.type==='checkbox'?e.checked:e.value;save();syncVolume()}));
 if(volume){syncVolume();setInterval(syncVolume,750);volume.addEventListener('input',()=>{syncVolume();const out=sound.querySelector('output');if(out)out.textContent=volume.value+'%';prefs.volume=volume.value;save()});const out=sound.querySelector('output');if(out)out.textContent=volume.value+'%'}
