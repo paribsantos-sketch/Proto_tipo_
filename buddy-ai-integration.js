@@ -30,7 +30,9 @@ const safeAnswers=()=>{
  return Object.fromEntries(["stage","wake","sleep","fixed","focus","tasks","energy","difficulty","blocks","reminders","flex"].filter(k=>typeof a[k]==="string").map(k=>[k,a[k].slice(0,600)]));
 };
 const ask=async(message,{conversation=""}={})=>{
- const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:message.slice(0,3600),conversation_id:conversation})});
+ const token=await window.pbBuddyGetAccessToken?.();
+ if(!token)throw new Error("Faça login com autenticação segura antes de conversar com a Buddy.");
+ const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({message:message.slice(0,3600),conversation_id:conversation})});
  let data;try{data=await response.json()}catch{throw new Error("Resposta inválida da API")}
  if(!response.ok||!data?.answer)throw new Error(data?.error||"Buddy indisponível");
  return data;
@@ -61,14 +63,14 @@ const send=async(message)=>{
    conversationId=result.conversation_id||conversationId;
    if(conversationId){try{sessionStorage.setItem(conversationKey(),conversationId)}catch{}}
    status.textContent=result.answer;
- }catch(err){status.textContent="Não consegui conversar com a Buddy agora. Tente novamente mais tarde.";}
+ }catch(err){status.textContent=err?.message?.includes("autenticação segura")?"A Buddy precisa de login seguro para proteger suas conversas. O modo demonstrativo ainda não permite conexão com a IA.":"Não consegui conversar com a Buddy agora. Tente novamente mais tarde.";}
  finally{pending=false;if(button)button.disabled=false;}
 };
 window.sendChat=function(e){e?.preventDefault();send(document.getElementById("chatInput")?.value)};
 window.quick=function(text){send(text)};
 window.pbBuddySurveyReply=async({question,answer,answers,nextIndex})=>{
  synchronizeUser();
- if(surveyBusy||!profile()?.email)return;
+ if(surveyBusy||!profile()?.email||!window.pbBuddyGetAccessToken)return;
  const requestIdentity=currentIdentity;
  surveyBusy=true;
  try{
