@@ -68,10 +68,11 @@ window.sendChat=function(e){e?.preventDefault();send(document.getElementById("ch
 window.quick=function(text){send(text)};
 window.pbBuddySurveyReply=async({question,answer,answers,nextIndex})=>{
  synchronizeUser();
- if(surveyBusy||!profile()?.email||!consent())return;
- surveyBusy=true;
+ if(surveyBusy||!profile()?.email)return;
  const requestIdentity=currentIdentity;
+ surveyBusy=true;
  try{
+   if(!consent())return;
    const prompt="Você é a Buddy IA no questionário inicial do PomBuddy. Responda em português brasileiro com até 2 frases, acolhendo a resposta do usuário e, se necessário, fazendo UMA pergunta complementar opcional. Não invente horários. Pergunta: "+String(question).slice(0,500)+"\nResposta: "+String(answer).slice(0,1200)+"\nRespostas anteriores: "+JSON.stringify(answers).slice(0,1000);
    const data=await ask(prompt);
    // A resposta aparece como observação opcional na próxima pergunta, sem bloquear o questionário.
