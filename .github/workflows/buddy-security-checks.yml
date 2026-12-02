@@ -1,0 +1,39 @@
+name: Buddy IA static security checks
+on:
+  push:
+    branches: [feature/buddy-ia-questionario]
+    paths:
+      - 'buddy-ai-integration.js'
+      - 'buddy-supabase-auth.js'
+      - 'buddy-supabase-config.js'
+      - 'cloudflare/**'
+      - '.github/workflows/buddy-security-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          node --check buddy-ai-integration.js
+          node --check buddy-supabase-auth.js
+          node --check buddy-supabase-config.js
+          node --check cloudflare/buddy-worker.secure.example.js
+      - name: Check authentication guards
+        run: |
+          node - <<'JS'
+          const fs=require('fs');
+          const worker=fs.readFileSync('cloudflare/buddy-worker.secure.example.js','utf8');
+          const front=fs.readFileSync('buddy-ai-integration.js','utf8');
+          const auth=fs.readFileSync('buddy-supabase-auth.js','utf8');
+          if(!worker.includes('/auth/v1/user')||!worker.includes('RATE_LIMITER')||!worker.includes('supabase:" + user.id'))process.exit(1);
+          if(!front.includes('pbBuddyGetAccessToken')||!front.includes('Authorization'))process.exit(1);
+          if(!auth.includes('auth.getUser()'))process.exit(1);
+          console.log('Static checks passed. Live Dify/Cloudflare testing still required.');
+          JS
