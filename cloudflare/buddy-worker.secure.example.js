@@ -68,7 +68,11 @@ export default {
     if (Number(request.headers.get("Content-Length") || 0) > 16000)
       return json({ error: "Mensagem grande demais" }, 413);
     let input;
-    try { input = await request.json(); }
+    try {
+      const raw = await request.text();
+      if (raw.length > 16000) return json({ error: "Mensagem grande demais" }, 413);
+      input = JSON.parse(raw);
+    }
     catch { return json({ error: "JSON inválido" }, 400); }
     const message = input?.message;
     const conversation = input?.conversation_id || "";
