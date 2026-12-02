@@ -1,0 +1,12 @@
+name = "pombuddy-buddy-api"
+main = "buddy-worker.secure.example.js"
+compatibility_date = "2026-11-20"
+
+# Substitua pelo destino correto e crie os segredos no painel Cloudflare:
+# DIFY_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY
+# Caso use app em outro domínio, ajuste ALLOWED_ORIGIN no Worker.
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 12, period = 60 }
