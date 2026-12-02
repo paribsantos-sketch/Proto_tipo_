@@ -50,7 +50,7 @@ const send=async(message)=>{
  const status=addChat("Buddy está pensando…",false);pending=true;
  const button=document.querySelector('#buddy form button');if(button)button.disabled=true;
  try{
-   if(!conversationId)conversationId=sessionStorage.getItem(conversationKey())||"";
+   if(!conversationId){try{conversationId=sessionStorage.getItem(conversationKey())||""}catch{conversationId=""}}
    let query=value;
    if(!conversationId&&consent()){
      const context=JSON.stringify(safeAnswers());
@@ -59,7 +59,7 @@ const send=async(message)=>{
    const result=await ask(query,{conversation:conversationId});
    if(identity()!==requestIdentity){status.textContent="Sessão alterada. Envie novamente sua mensagem.";return;}
    conversationId=result.conversation_id||conversationId;
-   if(conversationId)sessionStorage.setItem(conversationKey(),conversationId);
+   if(conversationId){try{sessionStorage.setItem(conversationKey(),conversationId)}catch{}}
    status.textContent=result.answer;
  }catch(err){status.textContent="Não consegui conversar com a Buddy agora. Tente novamente mais tarde.";}
  finally{pending=false;if(button)button.disabled=false;}
