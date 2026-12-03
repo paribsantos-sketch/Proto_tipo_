@@ -5,7 +5,7 @@
 (()=>{
 "use strict";
 const ENDPOINT="https://pombuddy-buddy-api.parib-santos.workers.dev/";
-const store=window.pbSafeStorage;
+const store=window.pbSafeStorage||window.localStorage;
 const get=(key)=>{try{return store?.getItem(key)}catch{return null}};
 const set=(key,val)=>{try{store?.setItem(key,val)}catch{}};
 const profile=()=>{try{return JSON.parse(get("pombuddy_profile")||"null")}catch{return null}};
@@ -32,7 +32,7 @@ const safeAnswers=()=>{
 const ask=async(message,{conversation=""}={})=>{
  const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:message.slice(0,3600),conversation_id:""})});
  let data;try{data=await response.json()}catch{throw new Error("Resposta inválida da API")}
- if(!response.ok||!data?.answer)throw new Error(data?.error||"Buddy indisponível");
+ if(!response.ok||!data?.answer)throw new Error("HTTP "+response.status+": "+String(data?.error||data?.message||"Resposta sem answer").slice(0,200));
  return data;
 };
 const addChat=(text,user)=>{
@@ -62,7 +62,7 @@ const send=async(message)=>{
    conversationId="";
    if(conversationId){try{sessionStorage.setItem(conversationKey(),conversationId)}catch{}}
    status.textContent=result.answer;
- }catch(err){status.textContent="Não consegui conversar com a Buddy agora. Tente novamente mais tarde.";}
+ }catch(err){console.error("[Buddy IA] Falha na comunicação",err);if(status)status.textContent="Não consegui conversar com a Buddy: "+(err instanceof TypeError?"Falha de conexão ou CORS":String(err.message||"Erro desconhecido"));}
  finally{pending=false;if(button)button.disabled=false;}
 };
 window.sendChat=function(e){e?.preventDefault();send(document.getElementById("chatInput")?.value)};
@@ -84,6 +84,6 @@ window.pbBuddySurveyReply=async({question,answer,answers,nextIndex})=>{
    const note=document.createElement("p");note.className="pb-buddy-ai-survey-note";note.textContent="🐾 Buddy IA: "+data.answer;
    note.style.cssText="margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff1df;color:#75421f;font-size:13px;line-height:1.5";
    foot.append(note);
- }catch(e){/* Questionário continua funcionando sem IA */}finally{surveyBusy=false;}
+ }catch(e){console.error("[Buddy IA] Questionário",e);}finally{surveyBusy=false;}
 };
 })();
